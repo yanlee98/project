@@ -1,0 +1,10 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Environment / secrets (never commit)
+.env
+.env.local
+*.pem
