@@ -1,5 +1,8 @@
 # AI 分镜制作项目依赖
 
+# 环境变量（.env）
+python-dotenv>=1.0.0
+
 # HTTP 请求库
 requests>=2.31.0
 

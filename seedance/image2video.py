@@ -1,5 +1,7 @@
-
 import os
+from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 # Install SDK:  pip install 'volcengine-python-sdk[ark]'
 from volcenginesdkarkruntime import Ark 
 
@@ -7,7 +9,7 @@ from volcenginesdkarkruntime import Ark
 # Initialize the Ark client to read your API Key from an environment variable
 _ark_key = os.getenv("ARK_API_KEY")
 if not _ark_key:
-    raise ValueError("请设置环境变量 ARK_API_KEY")
+    raise ValueError("请在 .env 或环境变量中设置 ARK_API_KEY（可参考 .env.example）")
 client = Ark(
     base_url="https://ark.cn-beijing.volces.com/api/v3",
     api_key=_ark_key,

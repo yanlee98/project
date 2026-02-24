@@ -1,6 +1,10 @@
 import os
 import json
 import types
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 from tencentcloud.common import credential
 from tencentcloud.common.profile.client_profile import ClientProfile
 from tencentcloud.common.profile.http_profile import HttpProfile
@@ -15,7 +19,7 @@ try:
     secret_id = os.getenv("TENCENTCLOUD_SECRET_ID")
     secret_key = os.getenv("TENCENTCLOUD_SECRET_KEY")
     if not secret_id or not secret_key:
-        raise ValueError("请设置环境变量 TENCENTCLOUD_SECRET_ID 和 TENCENTCLOUD_SECRET_KEY")
+        raise ValueError("请在 .env 或环境变量中设置 TENCENTCLOUD_SECRET_ID 和 TENCENTCLOUD_SECRET_KEY（可参考 .env.example）")
     cred = credential.Credential(secret_id, secret_key)
     # 使用临时密钥示例
     # cred = credential.Credential("SecretId", "SecretKey", "Token")

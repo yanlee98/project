@@ -5,6 +5,9 @@
 
 import os
 import json
+from pathlib import Path as _Path
+from dotenv import load_dotenv
+load_dotenv(_Path(__file__).resolve().parent.parent / ".env")
 import re
 import time
 import requests
@@ -62,7 +65,7 @@ class GenerationTaskManager:
         _tid = os.getenv("TENCENTCLOUD_SECRET_ID")
         _tkey = os.getenv("TENCENTCLOUD_SECRET_KEY")
         if not _tid or not _tkey:
-            raise ValueError("请设置环境变量 TENCENTCLOUD_SECRET_ID 和 TENCENTCLOUD_SECRET_KEY")
+            raise ValueError("请在 .env 或环境变量中设置 TENCENTCLOUD_SECRET_ID 和 TENCENTCLOUD_SECRET_KEY（可参考 .env.example）")
         cred = credential.Credential(_tid, _tkey)
         http_profile = HttpProfile()
         http_profile.endpoint = "mps.tencentcloudapi.com"
@@ -73,7 +76,7 @@ class GenerationTaskManager:
         # 初始化 Seedance 客户端
         _ark_key = os.getenv("ARK_API_KEY")
         if not _ark_key:
-            raise ValueError("请设置环境变量 ARK_API_KEY")
+            raise ValueError("请在 .env 或环境变量中设置 ARK_API_KEY（可参考 .env.example）")
         self.seedance_client = Ark(
             base_url="https://ark.cn-beijing.volces.com/api/v3",
             api_key=_ark_key
