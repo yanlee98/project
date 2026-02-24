@@ -1,4 +1,4 @@
-# AI 分镜制作项目依赖
+# 项目依赖
 
 # 环境变量（.env）
 python-dotenv>=1.0.0
@@ -8,12 +8,6 @@ requests>=2.31.0
 
 # 图像处理库
 Pillow>=10.0.0
-
-# 腾讯云 SDK（用于 GEM 图像生成）
-tencentcloud-sdk-python>=3.0.0
-
-# 腾讯云 COS SDK（可选，用于文件上传）
-cos-python-sdk-v5>=1.9.24
 
 # 火山引擎 SDK（用于 Seedance 视频生成）
 # 安装方式: pip install 'volcengine-python-sdk[ark]'
